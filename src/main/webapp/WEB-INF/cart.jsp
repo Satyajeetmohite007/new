@@ -119,19 +119,25 @@
 
     <!-- Checkout -->
     <form action="<c:url value='/mycart/checkout'/>" method="post"
-          onsubmit="return confirm('Are you sure you want to proceed to checkout and generate the bill?')">
-        <h4 class="mt-4">Customer Details</h4>
-        <div class="mb-3">
-            <input type="text" name="customerName" class="form-control" placeholder="Customer Name" required>
-        </div>
-        <div class="mb-3">
-            <input type="text" name="mobile" class="form-control" placeholder="Mobile Number" required>
-        </div>
-        <div class="mb-3">
-            <input type="text" name="city" class="form-control" placeholder="City" required>
-        </div>
-        <button type="submit" class="btn btn-success">Checkout & Generate Receipt</button>
-    </form>
+      onsubmit="return confirm('Are you sure you want to proceed to checkout and generate the bill?')">
+    <h4 class="mt-4">Customer Details</h4>
+
+    <div class="mb-3">
+        <input type="text" name="customerName" class="form-control" placeholder="Customer Name" required 
+               pattern="[A-Za-z\s]{2,}" title="Please enter a valid name (only letters and spaces)">
+    </div>
+    <div class="mb-3">
+        <input type="tel" name="mobile" class="form-control" placeholder="Mobile Number" required 
+               pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number starting with 6-9">
+    </div>
+    <div class="mb-3">
+        <input type="text" name="city" class="form-control" placeholder="City" required 
+               pattern="[A-Za-z\s]{2,}" title="Please enter a valid city name (only letters)">
+    </div>
+
+    <button type="submit" class="btn btn-success">Checkout & Generate Receipt</button>
+</form>
+
 </div>
 
 <!-- JS for dynamic subplant loading -->

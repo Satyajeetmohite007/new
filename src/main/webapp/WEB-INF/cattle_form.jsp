@@ -84,15 +84,27 @@
                             </div>
 
                             <select name="category" class="form-control" id="category" required>
-                                <option value="" disabled selected>Select category</option>
+                             <option value="" disabled selected>Select category</option>
 
-                                <!-- Predefined Categories -->
-                                <option value="Indoor">Indoor</option>
-                                <option value="Fruit">Fruit</option>
-                                <option value="Flowering">Flowering</option>
-                                <option value="Outdoor">Outdoor</option>
-                                <option value="Ornamental">Ornamental</option>
-                                <option value="Succulent">Succulent</option>
+								<option value="Indoor">Indoor</option>
+								<option value="Outdoor">Outdoor</option>
+								<option value="Flowering">Flowering</option>
+								<option value="Fruit">Fruit</option>
+								<option value="Ornamental">Ornamental</option>
+								<option value="Succulent">Succulent</option>
+								<option value="Medicinal">Medicinal</option>
+								<option value="Cactus">Cactus</option>
+								<option value="Aromatic">Aromatic</option>
+								<option value="Shrub">Shrub</option>
+								<option value="Tree">Tree</option>
+								<option value="Climber">Climber</option>
+								<option value="Herb">Herb</option>
+								<option value="Palm">Palm</option>
+								<option value="Ground Cover">Ground Cover</option>
+								<option value="Bonsai">Bonsai</option>
+								<option value="Seasonal">Seasonal</option>
+								<option value="Foliage">Foliage</option>
+								<option value="Aquatic">Aquatic</option>
 
                                 <!-- Dynamically loaded categories (if any) -->
                                 <c:forEach var="cat" items="${categories}">

@@ -21,15 +21,12 @@
         </div>
 
         <!-- Category -->
-        <div class="mb-3">
-            <label for="category" class="form-label">Category</label>
-            <select name="category" id="category" class="form-control" required>
-                <option value="" disabled>Select category</option>
-                <c:forEach var="cat" items="${categories}">
-                    <option value="${cat}" <c:if test="${cat == plant.category}">selected</c:if>>${cat}</option>
-                </c:forEach>
-            </select>
-        </div>
+        <!-- Category (Read-Only) -->
+<div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <input type="text" name="category" id="category" class="form-control" value="${plant.category}" readonly />
+</div>
+
 
         <!-- Sub Plant Name -->
         <div class="mb-3">

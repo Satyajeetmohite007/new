@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body>
+
+
+    
 <div class="container mt-4">
     <h2 class="text-success text-center">🌿 Plant Details</h2>
 
@@ -23,6 +26,7 @@
             </c:if>
         </div>
         <div class="card-body">
+            <p><strong>Breed:</strong> ${plant.subBreed}</p>
             <p><strong>Category:</strong> ${plant.category}</p>
             <p><strong>Color:</strong> ${plant.color}</p>
             <p><strong>Bag Size:</strong> ${plant.bag}</p>
@@ -35,7 +39,7 @@
     </div>
 
     <div class="mt-4 text-center">
-        <a href="/cattle/viewlist?id=${plant.user.id}" class="btn btn-secondary">← Back to My Plants</a>
+        <a href="/welcome" class="btn btn-secondary">← Back to Main Menu</a>
     </div>
 </div>
 </body>

@@ -58,7 +58,6 @@
                         <tr>
                             <th>Plant</th>
                             <th>Subplant</th>
-                            <th>Category</th>
                             <th>Qty</th>
                             <th>Price</th>
                             <th>Total</th>
@@ -69,7 +68,6 @@
                             <tr>
                                 <td>${p.plantName}</td>
                                 <td><c:out value="${p.subPlantName}" default="-" /></td>
-                                <td><c:out value="${p.category}" default="-" /></td>
                                 <td>${p.quantity}</td>
                                 <td>₹ ${p.price}</td>
                                 <td>₹ ${p.totalAmount}</td>
@@ -79,14 +77,16 @@
                 </table>
 
                 <!-- Totals and PDF -->
-                <div class="text-end">
-                    <p><strong>Discount:</strong> ₹ ${tx.discount}</p>
-                    <p><strong>GST:</strong> ₹ ${tx.taxAmount}</p>
-                    <h5 class="text-success"><strong>Total Paid:</strong> ₹ ${tx.totalAmount}</h5>
-                    <c:if test="${not empty tx.pdfPath}">
-                        <a href="${tx.pdfPath}" class="btn btn-sm btn-outline-primary" target="_blank">📄 Download PDF</a>
-                    </c:if>
-                </div>
+              <!-- Totals and PDF -->
+<div class="text-end">
+    <p><strong>Discount:</strong> ₹ <c:out value="${tx.discount}" default="0.0" /></p>
+    <p><strong>GST:</strong> ₹ <c:out value="${tx.taxAmount}" default="0.0" /></p>
+    <h5 class="text-success"><strong>Total Paid:</strong> ₹ <c:out value="${tx.totalAmount}" default="0.0" /></h5>
+    <c:if test="${not empty tx.pdfPath}">
+        <a href="${tx.pdfPath}" class="btn btn-sm btn-outline-primary" target="_blank">📄 Download PDF</a>
+    </c:if>
+</div>
+
             </div>
         </div>
     </c:forEach>

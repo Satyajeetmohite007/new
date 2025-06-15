@@ -64,9 +64,9 @@
 
     <!-- Totals -->
     <div class="text-end">
-        <p><strong>Discount:</strong> ₹ ${discountAmount}</p>
-        <p><strong>GST (${gst}%):</strong> ₹ ${taxAmount}</p>
-        <h4><strong>Total Amount Paid:</strong> ₹ ${grandTotal}</h4>
+<p><strong>GST (<c:out value="${gst}" default="0.0"/>%):</strong> ₹ <c:out value="${taxAmount}" default="0.0" /></p>
+<h4><strong>Total Amount Paid:</strong> ₹ <c:out value="${grandTotal}" default="0.0" /></h4>
+
     </div>
 
     <!-- Actions -->

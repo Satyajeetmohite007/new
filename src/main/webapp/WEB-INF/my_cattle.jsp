@@ -36,6 +36,8 @@
                 <tr>
                     <th>ID</th>
                     <th>Plant Name</th>
+                    <th>Breed</th>
+                    <th>Category</th>
                     <th>Age</th>
                     <th>Quantity</th>
                     <th>Price (₹)</th>
@@ -50,6 +52,8 @@
                     <tr>
                         <td>${cattle.id}</td>
                         <td>${cattle.breed}</td>
+                        <td>${cattle.subBreed}</td>
+                        <td>${cattle.category}</td>
                         <td>${cattle.age}</td>
                         <td>${cattle.qty}</td>
                         <td>${cattle.price}</td>
