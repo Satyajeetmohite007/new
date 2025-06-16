@@ -61,6 +61,12 @@
         🧾 View All Transactions
     </a>
 </li>
+ <li class="nav-item">
+    <a class="btn btn-info w-100 nav-link " href="/requirement/form">New Requirement</a>
+</li>
+ <li class="nav-item">
+    <a class="btn btn-info w-100 nav-link " href="/requirement/list">View Requirements</a>
+</li>
 
 <li class="nav-item">
     <a class="btn btn-danger w-100 nav-link " href="/">Logout</a>
