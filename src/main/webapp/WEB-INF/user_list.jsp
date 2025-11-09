@@ -76,7 +76,7 @@
 <body>
 <div class="container-fluid bg-custom text-custom p-4">
     <h1 class="text-center">
-        <img src="img/fav1.jpg" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">Cattle Management System
+        <img src="img/fav1.png" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">Cattle Management System
     </h1>
     <p class="text-center">Manage your cattle, buy and sell easily.</p>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">

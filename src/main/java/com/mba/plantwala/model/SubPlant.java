@@ -1,9 +1,12 @@
 //package com.mba.plantwala.model;
 //
+//import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+//
 //import jakarta.persistence.*;
 //
 //@Entity
 //@Table(name = "subplant")
+//@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 //public class SubPlant {
 //
 //    @Id

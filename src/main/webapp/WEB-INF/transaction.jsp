@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>All Transactions - MBA Plantwala Nursery</title>
+    <title>All Transactions -Smart Nursery Partner 🌿</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
         <a href="/welcome" class="btn btn-outline-secondary">← Back</a>
     </div>
 
-    <h2 class="text-center text-success mb-4">🌿 All Transactions - MBA Plantwala Nursery</h2>
+    <h2 class="text-center text-success mb-4">🌿 All Transactions - The AgroChat - Smart Nursery Partner 🌿</h2>
 
     <!-- Search Form -->
     <form action="/mycart/transactions/search" method="get" class="row g-3 mb-4">

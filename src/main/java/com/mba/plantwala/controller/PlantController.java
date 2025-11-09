@@ -66,7 +66,7 @@ public class PlantController {
         model.addAttribute("plantName", plantName);
         model.addAttribute("user", attribute.getAttribute("user"));
 
-        return "view_cattle";
+        return "view_plant";
     }
 
     @GetMapping("/viewlist")
@@ -77,7 +77,7 @@ public class PlantController {
         Optional<User> user = userService.findUserByUserId(id);
         model.addAttribute("cattleLis", user.get().getCattleList());
 
-        return "my_cattle";
+        return "my_plant";
     }
 
     @GetMapping("/add")
@@ -85,7 +85,7 @@ public class PlantController {
         model.addAttribute("cattle", new Plant());
         model.addAttribute("breeds", plantService.getAllDistinctBreeds());
         model.addAttribute("categories", plantService.getAllDistinctCategories());
-        return "cattle_form";
+        return "plant_form";
     }
 
     @PostMapping("/add")

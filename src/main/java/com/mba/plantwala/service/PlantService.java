@@ -97,6 +97,11 @@ public class PlantService implements IPlantService {
 		    return cattleRepository.findAll();
 		}
 
+		@Override
+		public List<Plant> getLowStockPlants(int threshold) {
+			return cattleRepository.findByQtyLessThan(threshold);
+		}
+
 
 
 

@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Add Requirement - MBA Nursery</title>
+    <title>Add Requirement -The AgroChat - Smart Nursery Partner 🌿</title>
 
     <link rel="icon" href="img/fav.ico" type="image/x-icon" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -114,7 +114,7 @@
 </div>
 
 <footer class="bg-dark text-white text-center py-3 mt-5">
-    <p>&copy; 2024 MBA Nursery. All Rights Reserved.</p>
+    <p>&copy; 2025  Nursery. All Rights Reserved.</p>
 </footer>
 
 <script>

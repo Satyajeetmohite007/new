@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Cattle App</title>
+    <title>Register - Nursery App</title>
 
  	<link rel="icon" href="img/fav.ico" type="image/x-icon">
     <!-- Bootstrap CSS CDN -->
@@ -81,7 +81,7 @@
 
     <!-- Header Section -->
     <div class="container-fluid bg-gradient text-white p-4">
-        <h1 class="text-center display-4 font-weight-bold"><img src="img/fav1.jpg" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">Cattle Management System - Register</h1>
+        <h1 class="text-center display-4 font-weight-bold"><img src="img/fav1.png" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">The AgroChat - Smart Nursery Partner 🌿 - Register</h1>
         <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
             <div class="container">
                 <a class="navbar-brand" href="/">
@@ -118,8 +118,8 @@
                         </c:if>
                
                         <div class="mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                            <label for="username" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="username" name="username" placeholder="name" required>
                         </div>
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
@@ -133,7 +133,25 @@
                             <label for="phoneNumber" class="form-label">Phone Number</label>
                             <input type="text" class="form-control" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" required>
                         </div>
+                        
+                        <div class="mb-3">
+        <label class="form-label">Role</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="role" id="roleUser" value="USER" required>
+            <label class="form-check-label" for="roleUser">User</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="role" id="roleCustomer" value="CUSTOMER" required>
+            <label class="form-check-label" for="roleCustomer">Customer</label>
+        </div>
+    </div>
                         <button type="submit" class="btn btn-primary w-100">Register</button>
+                        
+                        <div class="text-center mt-3">
+                        <small>Already have an account? 
+                            <a href="/login" class="text-decoration-none">Log in</a>
+                        </small>
+                    </div>
                     </form>
                 </div>
             </div>
@@ -142,7 +160,7 @@
 
     <!-- Footer Section -->
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p>&copy; 2024 Cattle Management App</p>
+        <p>&copy; 2025 Nursery. All Rights Reserved.</p>
     </footer>
 
     <!-- Bootstrap JS and Popper.js CDN -->

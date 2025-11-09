@@ -1,17 +1,17 @@
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %> <!-- Include JSTL taglib -->
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - MBA Plantwala Nursery</title>
+    <title>Login - Nursery Management System</title>
 
     <link rel="icon" href="img/fav.ico" type="image/x-icon">
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons (for icon usage) -->
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Optional Custom CSS -->
     <link rel="stylesheet" href="styles.css">
@@ -19,7 +19,7 @@
     <!-- Custom CSS -->
     <style>
         body {
-            background-image: url('img/img1.jpg'); /* Replace with your image URL */
+            background-image: url('img/img1.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -39,7 +39,7 @@
             border-radius: 5px;
         }
 
-        .login-card {
+        .register-card {
             padding: 40px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
@@ -81,11 +81,11 @@
 
 <body>
 
-    <!-- Header Section -->
+    <!-- Header -->
     <div class="container-fluid bg-gradient text-white p-4">
         <h1 class="text-center display-4 font-weight-bold">
-            <img src="img/fav1.jpg" alt="MBA Plantwala Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
-            MBA Plantwala Nursery - Login
+            <img src="img/fav1.png" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
+            The AgroChat - Smart Nursery Partner- Login
         </h1>
         <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
             <div class="container">
@@ -112,12 +112,10 @@
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-8 col-sm-12">
-                <div class="card shadow-sm login-card">
+                <div class="card shadow-sm register-card">
                     <h2 class="text-center mb-4">Login to Your Account</h2>
 
-                    <!-- Form starts here -->
                     <form action="/login" method="POST">
-                        <!-- Display error message if exists -->
                         <c:if test="${not empty error}">
                             <div class="alert alert-danger" role="alert">
                                 ${error}
@@ -135,23 +133,28 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100">Login</button>
+						
+                        <a class="btn btn-success w-100 mt-3" href="/forgot-password">Forgot Password</a>
+                    	 <div class="text-center mt-3">
+                        <small>Don't have an account? 
+                            <a href="/register" class="text-decoration-none">Sign Up</a>
+                        </small>
+                    </div>
                     </form>
-
-                    <!-- Forgot password link -->
-                    <a class="btn btn-success w-100 mt-3" href="/forgot-password">Forgot Password</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer Section -->
+    <!-- Footer -->
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p>&copy; 2024 MBA Plantwala Nursery</p>
+        <p>&copy; 2025 Nursery. All Rights Reserved.</p>
     </footer>
 
-    <!-- Bootstrap JS and Popper.js CDN -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
 
 </body>
+
 </html>

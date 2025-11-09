@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant List - MBA Plantwala Nursery</title>
+    <title>Plant List - Smart Nursery Partner 🌿</title>
 
     <link rel="icon" href="img/fav.ico" type="image/x-icon">
     <!-- Bootstrap CSS -->
@@ -20,7 +20,7 @@
         <!-- Header -->
         <div class="row mb-4">
             <div class="col-12 text-center">
-                <h1>MBA Plantwala Nursery</h1>
+                <h1>The AgroChat - Smart Nursery Partner 🌿</h1>
                 <p>Explore and manage the list of available plants</p>
             </div>
         </div>
@@ -92,7 +92,7 @@
 
     <!-- Footer -->
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p>&copy; 2025 MBA Plantwala Nursery. All Rights Reserved.</p>
+        <p>&copy; 2025  Nursery. All Rights Reserved.</p>
     </footer>
 
     <!-- Bootstrap JS -->

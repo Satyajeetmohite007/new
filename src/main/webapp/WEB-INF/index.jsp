@@ -6,7 +6,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cattle App</title>
+    <title>Nursery App</title>
  	<link rel="icon" href="img/fav.ico" type="image/x-icon">
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -113,9 +113,9 @@
    
 <div class="container-fluid bg-gradient p-4">
     <h1 class="text-center text-white display-4 font-weight-bold d-flex justify-content-center align-items-center">
-        <img src="img/fav1.jpg" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
+        <img src="img/fav1.png" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
 
-        MBA Plantwala Nursery
+        The AgroChat - Smart Nursery Partner 🌿
     </h1>
         <div class="container">
             <a class="navbar-brand text-white" href="/">
@@ -150,7 +150,7 @@
         <div class="row justify-content-center w-100">
             <div class="col-lg-10 col-md-12 col-sm-12"> <!-- Adjust column size -->
                 <div class="card shadow-sm custom-card"> <!-- Custom card for padding and height -->
-                    <h2 class="text-center">Welcome to the MBA Plantwala Nursery!</h2>
+                    <h2 class="text-center">Welcome to  The AgroChat - Smart Nursery Partner 🌿!</h2>
                     <p class="text-center">Register to plant or view listings to purchase plants.</p>
                     <div class="text-center">
                <!--          <a href="/register" class="btn btn-primary mx-2">Register</a> -->
@@ -163,7 +163,7 @@
 
     <!-- Footer Section -->
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p>&copy; 2024 MBA Plantwal Nursery App</p>
+       <p>&copy; 2025 Nursery. All Rights Reserved.</p>
     </footer>
 
     <!-- Bootstrap JS and Popper.js CDN -->

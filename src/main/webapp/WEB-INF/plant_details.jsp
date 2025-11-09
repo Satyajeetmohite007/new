@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Plant Details - MBA Nursery</title>
+    <title>Plant Details -  The AgroChat - Smart Nursery Partner 🌿</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body>
@@ -39,7 +39,8 @@
     </div>
 
     <div class="mt-4 text-center">
-        <a href="/welcome" class="btn btn-secondary">← Back to Main Menu</a>
+    
+     <a href="/welcome" class="btn btn-secondary">← Back to Main Menu</a>
     </div>
 </div>
 </body>

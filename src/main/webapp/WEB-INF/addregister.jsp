@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - MBA Plantwala Nursery</title>
+    <title>Register -  The AgroChat - Smart Nursery Partner 🌿</title>
     <link rel="icon" href="img/fav.ico" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -69,8 +69,8 @@
 <!-- Header -->
 <div class="container-fluid bg-gradient text-white p-4">
     <h1 class="text-center display-4 fw-bold">
-        <img src="img/fav1.jpg" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
-        MBA Plantwala Nursery - Admin Register
+        <img src="img/fav1.png" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
+        Nursery - Admin Register
     </h1>
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
         <div class="container">
@@ -121,7 +121,7 @@
 
 <!-- Footer -->
 <footer class="text-center mt-5">
-    <p>&copy; 2025 MBA Plantwala Nursery. All rights reserved.</p>
+    <p>&copy; 2025 Nursery. All rights reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>

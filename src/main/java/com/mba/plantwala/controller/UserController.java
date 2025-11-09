@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -26,6 +27,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @Controller
 @RequestMapping
 public class UserController {
+	
 	
 	@Autowired
     private IEmailService emailService;
@@ -47,36 +49,101 @@ public class UserController {
     public String showHome() {
         return "index";
     }
+
+
     @GetMapping("/welcome")
-    public String showWelcome(HttpServletRequest request,Model model,RedirectAttributes redirectAttributes) {
-    	List<Plant> cattle=cattleService.getAllCattle();
-    	Integer id=(Integer) request.getAttribute("user_id");
-    	User user=(User) redirectAttributes.getAttribute("user");
-    	model.addAttribute("user",user);
+    public String showWelcome(HttpServletRequest request, Model model, RedirectAttributes redirectAttributes) {
+        List<Plant> cattle = cattleService.getAllCattle();
+
+        // Low stock alert list
+        List<Plant> lowStockPlants = cattle.stream()
+            .filter(p -> p.getQty() != null && p.getQty() < 10)
+            .toList();
+
+        Integer id = (Integer) request.getAttribute("user_id");
+        User user = (User) redirectAttributes.getAttribute("user");
+
+        model.addAttribute("user", user);
         model.addAttribute("cattle", cattle);
+        model.addAttribute("lowStockPlants", lowStockPlants); // Add to model
+
         return "welcome";
     }
+    
+    @GetMapping("/welcomeCust")
+    public String showWelcomeCust(HttpServletRequest request, Model model, RedirectAttributes redirectAttributes) {
+        List<Plant> cattle = cattleService.getAllCattle();
+
+        // Low stock alert list
+        List<Plant> lowStockPlants = cattle.stream()
+            .filter(p -> p.getQty() != null && p.getQty() < 10)
+            .toList();
+
+        Integer id = (Integer) request.getAttribute("user_id");
+        User user = (User) redirectAttributes.getAttribute("user");
+
+        model.addAttribute("user", user);
+        model.addAttribute("cattle", cattle);
+        model.addAttribute("lowStockPlants", lowStockPlants); // Add to model
+
+        return "customerwelcome";
+    }
+
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
-     
-            // Check if the user is already registered
-            User existingUser = userService.findByEmail(user.getEmail());
-            User existing=userService.findUserByUsername(user.getUsername());
-            if (existingUser != null || existing!=null) {
-                // User with this email already exists, redirect with message
-                redirectAttributes.addFlashAttribute("registered", "You are already registered if not then try with different username and email");
+    public String registerUser(@ModelAttribute User user,
+                               @RequestParam("role") String role,
+                               RedirectAttributes redirectAttributes) {
+
+        // Duplicate checks
+        User existingUser = userService.findByEmail(user.getEmail());
+        User existing = userService.findUserByUsername(user.getUsername());
+        if (existingUser != null || existing != null) {
+            redirectAttributes.addFlashAttribute("registered",
+                    "You are already registered. Please try with a different username or email.");
+            return "redirect:/register";
+        }
+
+        // Set role explicitly from request param
+        try {
+            user.setRole(Role.valueOf(role.toUpperCase()));  // CUSTOMER / USER
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("registered", "Invalid role selected.");
+            return "redirect:/register";
+        }
+
+        // Status default
+        if (user.getStatus() == null || user.getStatus().isBlank()) {
+            user.setStatus("ACTIVE");
+        }
+
+        // Phone validation
+        if (user.getPhoneNumber() != null) {
+            user.setPhoneNumber(user.getPhoneNumber().trim());
+            if (user.getPhoneNumber().length() != 10) {
+                redirectAttributes.addFlashAttribute("registered", "Phone number must be 10 digits!");
                 return "redirect:/register";
             }
+        }
 
-            // If user does not exist, set the role and save the new user
-            user.setRole(Role.USER);
-            userService.saveUser(user);
-            redirectAttributes.addAttribute("success","Registration successfull!");
-            // Redirect to the login page after successful registration
-            return "redirect:/login";
+        // Reset token can stay null unless DB disallows
+        if (user.getResetToken() == null) {
+            user.setResetToken(null);
+        }
 
+        // Encode password before saving (uncomment if you have passwordEncoder bean)
+        // user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        // Save user
+        userService.saveUser(user);
+
+        redirectAttributes.addFlashAttribute("success", "Registration successful!");
+        return "redirect:/login";
     }
+
+
+
+
 
 
     @GetMapping("/login")
@@ -96,12 +163,18 @@ public class UserController {
             request.getSession().setAttribute("user_id", user.getId());
             // Add authentication logic here
             redirectAttributes.addFlashAttribute("user", user);
-            
+            request.getSession().setAttribute("role", user.getRole().toString().toLowerCase());
+
+
+
             if (user.getRole() == Role.ADMIN) {
                 return "redirect:/admin/dashboard";  // Redirect to Admin's page
             }
+            if (user.getRole() == Role.USER) {
+            	return "redirect:/welcome";
+            }
             else {
-            return "redirect:/welcome";
+            	return "redirect:/welcomeCust";
             }
         } catch (UserNotFoundException ex) {
             redirectAttributes.addFlashAttribute("error", "Invalid username or password");
@@ -109,6 +182,27 @@ public class UserController {
         }
         
     }
+    
+    
+//    @GetMapping("/postLogin")
+//    public String postLogin(HttpServletRequest request) {
+//        org.springframework.security.core.Authentication auth = 
+//            org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+//        
+//        String username = auth.getName(); // get logged-in username
+//        User user = userService.findUserByUsername(username);
+//
+//        request.getSession().setAttribute("user_id", user.getId());
+//        request.getSession().setAttribute("user", user); // optional, your welcome pages expect this
+//
+//        if(user.getRole() == Role.ADMIN) return "redirect:/admin/dashboard";
+//        else if(user.getRole() == Role.USER) return "redirect:/welcome";
+//        else return "redirect:/welcomeCust";
+//    }
+
+    
+    
+    
     @GetMapping("/logout")
     public String logout(HttpServletRequest request) {
         request.getSession().invalidate();     // invalidate session on logout
@@ -168,6 +262,39 @@ public class UserController {
             return "redirect:/reset-password?token=" + token;
         }
     }
+    
+    
+    @GetMapping("/{role}/profile")
+    public String viewProfile(@PathVariable("role") String role, HttpServletRequest request, Model model) throws UserNotFoundException {
+        Integer userId = (Integer) request.getSession().getAttribute("user_id");
+        if (userId == null) return "redirect:/login";
+        
+        User user = userService.getUserById(userId);
+        model.addAttribute("user", user);
+        return "profile";  // JSP name
+    }
+
+    @GetMapping("/{role}/edit-profile")
+    public String editProfile(@PathVariable("role") String role, HttpServletRequest request, Model model) throws UserNotFoundException {
+        Integer userId = (Integer) request.getSession().getAttribute("user_id");
+        if (userId == null) return "redirect:/login";
+
+        User user = userService.getUserById(userId);
+        model.addAttribute("user", user);
+        return "edit_profile";  // JSP name
+    }
+
+    @PostMapping("/update-profile")
+    public String updateProfile(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
+        try {
+            userService.updateUserDetails(user);
+            redirectAttributes.addFlashAttribute("message", "Profile updated successfully.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to update profile.");
+        }
+        return "redirect:/" + user.getRole().toString().toLowerCase() + "/profile";
+    }
+
 
 }
 

@@ -37,11 +37,11 @@ public class PdfGenerator {
         PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(absolutePath));
         document.open();
 
-        document.addAuthor("MBA Plantwala Nursery");
+        document.addAuthor("The AgroChat- Smart Nursery Partner");
         document.addTitle("Receipt - " + receiptNo);
 
         Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 18, Color.GREEN);
-        Paragraph title = new Paragraph("MBA Plantwala Nursery - Receipt", titleFont);
+        Paragraph title = new Paragraph("The AgroChat - Receipt", titleFont);
         title.setAlignment(Paragraph.ALIGN_CENTER);
         title.setSpacingAfter(15);
         document.add(title);

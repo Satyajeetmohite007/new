@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Listings - MBA Plantwala Nursery</title>
+    <title>Plant Listings - The AgroChat - Smart Nursery Partner 🌿</title>
     <link rel="icon" href="img/fav.ico" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -22,8 +22,8 @@
 <!-- Header -->
 <div class="container-fluid bg-custom text-custom p-4">
     <h1 class="text-center">
-        <img src="img/fav1.jpg" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
-        MBA Plantwala Nursery
+        <img src="img/fav1.png" alt="Logo" class="me-3" style="height: 100px; width: 100px; border-radius: 50%;">
+        The AgroChat - Smart Nursery Partner 🌿
     </h1>
     <p class="text-center">Our green touch to Mother Earth</p>
 
@@ -55,10 +55,30 @@
 <!-- Plant Listings -->
 <div class="container mt-5">
     <h2 class="text-center mb-4">Available Plants for Sale</h2>
-    <div class="row">
 
+    <!-- Low Stock Alert -->
+    <c:if test="${not empty lowStockPlants}">
+        <div class="alert alert-warning" role="alert">
+            <strong>⚠ Low Stock Alert!</strong> The following plants have less than 10 in stock:
+            <ul class="mb-0">
+                <c:forEach var="plant" items="${lowStockPlants}">
+                    <li>
+                        <a href="${pageContext.request.contextPath}/plant/edit/${plant.id}" 
+                           class="text-decoration-none fw-bold text-danger">
+                            ${plant.name}
+                        </a> - ${plant.qty} left
+                    </li>
+                </c:forEach>
+            </ul>
+        </div>
+    </c:if>
+    <!-- End Low Stock Alert -->
+
+    <div class="row">
         <c:if test="${empty userList}">
-            <div class="alert alert-warning text-center">No plants listed yet. Add some plants to get started!</div>
+            <div class="alert alert-warning text-center">
+                No plants listed yet. Add some plants to get started!
+            </div>
         </c:if>
 
         <c:forEach var="user" items="${userList}">
@@ -69,7 +89,12 @@
                         <div class="card-body">
                             <h5 class="card-title">${plant.breed} - ₹${plant.price}</h5>
                             <p class="card-text"><strong>Type:</strong> ${plant.category}</p>
-                            <p class="card-text"><strong>Stock:</strong> ${plant.qty} units</p>
+                            <p class="card-text">
+                                <strong>Stock:</strong> 
+                                <span class="<c:if test='${plant.qty < 10}'>text-danger fw-bold</c:if>">
+                                    ${plant.qty} units
+                                </span>
+                            </p>
                             <p class="card-text"><strong>Description:</strong> ${plant.description}</p>
                             <a href="<c:url value='/admin/vieww?id=${user.id}'/>" class="btn btn-success btn-sm">View Details</a>
                         </div>
@@ -77,13 +102,13 @@
                 </div>
             </c:forEach>
         </c:forEach>
-
     </div>
 </div>
 
+
 <!-- Footer -->
 <footer class="bg-dark text-white text-center py-3 mt-5">
-    <p>&copy; 2024 MBA Plantwala Nursery. All rights reserved.</p>
+    <p>&copy; 2025 Nursery. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>

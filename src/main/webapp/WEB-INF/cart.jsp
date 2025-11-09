@@ -3,13 +3,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Cart - MBA Plantwala Nursery</title>
+    <title>My Cart -  The AgroChat - Smart Nursery Partner 🌿</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
 <div class="container mt-4">
-    <h2 class="text-center text-success">🌿 MBA Plantwala Nursery - Cart Summary</h2>
+    <h2 class="text-center text-success">🌿  The AgroChat - Smart Nursery Partner 🌿 - Cart Summary</h2>
 
     <c:if test="${not empty error}">
         <div class="alert alert-danger">${error}</div>

@@ -21,10 +21,11 @@ public interface PlantRepository extends JpaRepository<Plant, Integer> {
 	@Query("SELECT DISTINCT p.category FROM Plant p WHERE p.category IS NOT NULL")
 	List<String> findDistinctCategories();
 	
+	List<Plant> findByCategoryIgnoreCase(String category);
 	
 	Optional<Plant> findByBreedIgnoreCase(String breed);
+
+	List<Plant> findByQtyLessThan(int qty);
 	
-
-
 
 }

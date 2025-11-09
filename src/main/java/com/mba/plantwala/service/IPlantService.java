@@ -17,5 +17,6 @@ public interface IPlantService {
 	public List<Plant> getCattleByBreedContainingIgnoreCase(String plantName);
 	List<String> getAllDistinctCategories();
 	public User findUserByUserId(Integer userId);
+	public List<Plant> getLowStockPlants(int threshold);
 
 }

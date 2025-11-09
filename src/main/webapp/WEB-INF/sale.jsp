@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Cattle - Cattle Management System</title>
+    <title>Add Plant - The AgroChat - Smart Nursery Partner 🌿</title>
 
  	<link rel="icon" href="img/fav.ico" type="image/x-icon">
     <!-- Bootstrap CSS CDN -->
@@ -173,7 +173,7 @@
 </script>
     <!-- Footer Section -->
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p>&copy; 2024 Cattle Management App. All Rights Reserved.</p>
+        <p>&copy; 2025 Nursery Management System. All Rights Reserved.</p>
     </footer>
 
     <!-- Bootstrap JS and dependencies -->

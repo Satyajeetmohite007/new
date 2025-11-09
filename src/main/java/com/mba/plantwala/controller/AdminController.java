@@ -1,7 +1,6 @@
 package com.mba.plantwala.controller;
 
-
-import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -9,13 +8,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.mba.plantwala.model.Plant;
-import com.mba.plantwala.model.Role;
+import com.mba.plantwala.exception.UserNotFoundException;
 import com.mba.plantwala.model.User;
-import com.mba.plantwala.service.IPlantService;
 import com.mba.plantwala.service.IUserService;
-
-import java.util.List;
 
 @Controller
 @RequestMapping("/admin")
@@ -23,114 +18,63 @@ public class AdminController {
 
     @Autowired
     private IUserService userService;
-    
-    @Autowired
-    private IPlantService CattleService;
-    
-//    @GetMapping("/users")
-//    public String viewUsers(HttpServletRequest request, Model model) {
-//        User loggedInUser = (User) request.getSession().getAttribute("user"); // Get logged-in user from session
-//        
-//        // Check if the logged-in user is an Admin
-//        if (loggedInUser == null || !"Admin".equals(loggedInUser.getRole().getRoleName())) {
-//            return "redirect:/login";  // Redirect to login page if the user is not an admin
-//        }
-//        
-//        // Fetch all users from the user service
-//        model.addAttribute("users", userService.getAllUsers());
-//        
-//        // Return the view for displaying the list of users
-//        return "admin/user_list";  // JSP page for displaying users
-//    }
-    // 1. Show a list of all users
+
+    // Admin Dashboard
     @GetMapping("/dashboard")
-    public String showDahboard(RedirectAttributes redirectAttributes,Model model) {
-    	List<Plant> cattleList=CattleService.getAllCattle();
-    	List<User> userList=userService.getAllUsers();
-    	
-    	model.addAttribute("cattleList",cattleList);
-    	model.addAttribute("userList",userList);
-        return "dashboard";
+    public String dashboard() {
+        return "admin_dashboard";
     }
-    
-    @GetMapping("/view")
-    public String viewCattle(RedirectAttributes redirectAttributes,Model model) {
-    	String a = (String) model.asMap().get("registered");
-    	List<Plant> cattleList=CattleService.getAllCattle();
-    	List<User> userList=userService.getAllUsers();
-    	model.addAttribute("cattleList",cattleList);
-    	model.addAttribute("userList",userList);
-        return "viewallcattleinfo";
-    }
-    
-    @GetMapping("/add")
-    public String showRegisterForm(RedirectAttributes redirectAttributes,Model model) {
-    	String a = (String) model.asMap().get("registered");
-    	model.addAttribute("registered",a);
-        return "addregister";
-    }
-    
-    @PostMapping("/add")
-    public String registerUser(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
-     
-            // Check if the user is already registered
-            User existingUser = userService.findByEmail(user.getEmail());
-            
-            if (existingUser != null) {
-                // User with this email already exists, redirect with message
-                redirectAttributes.addFlashAttribute("registered", "this email ID user is already registered. Please provide another email.");
-                return "redirect:admin/add";
-            }
 
-            // If user does not exist, set the role and save the new user
-            user.setRole(Role.ADMIN);
-            userService.saveUser(user);
+    // ======== USERS SECTION ========
 
-            // Redirect to the login page after successful registration
-            return "redirect:/admin/dashboard";
-
-    }
-    
-    
-    
-    
-    
+    // Show all users
     @GetMapping("/users")
     public String listUsers(Model model) {
         List<User> users = userService.getAllUsers();
         model.addAttribute("users", users);
-        return "user_list";  // View for listing users
+        return "admin_users";
     }
 
-    // 2. Show the form to edit a user
-    @GetMapping("/edit/{id}")
-    public String editUser(@PathVariable("id") Integer id, Model model) {
-        User user = userService.getUserById(id);
-        if (user == null) {
-            model.addAttribute("error", "User not found");
+    // Edit user form
+    @GetMapping("/users/edit/{id}")
+    public String editUser(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+        try {
+            User user = userService.getUserById(id);
+            model.addAttribute("user", user);
+            return "edit_user";
+        } catch (UserNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", "User not found");
             return "redirect:/admin/users";
         }
-        model.addAttribute("user", user);
-        return "user_edit";  // View for editing user details
     }
 
-    // 3. Handle user edit form submission
-    @PostMapping("/edit/{id}")
-    public String updateUser(@PathVariable("id") Integer id, @ModelAttribute User user, RedirectAttributes redirectAttributes) {
+    // Update user details
+    @PostMapping("/users/update")
+    public String updateUser(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
         try {
-            user.setId(id);
-            userService.saveUser(user);  // Save updated user
+            userService.updateUserDetails(user);
             redirectAttributes.addFlashAttribute("message", "User updated successfully");
-            return "redirect:/admin/users";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Failed to update user");
-            return "redirect:/admin/edit/" + id;
         }
+        return "redirect:/admin/users";
     }
 
-    // 4. Handle user deletion
-    @GetMapping("/delete/{id}")
-    public String deleteUser(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
+    // Update user role only
+    @PostMapping("/users/updateRole")
+    public String updateRole(@RequestParam Integer userId, @RequestParam String role, RedirectAttributes redirectAttributes) {
+        try {
+            userService.updateUserRole(userId, role);
+            redirectAttributes.addFlashAttribute("message", "User role updated successfully");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to update role");
+        }
+        return "redirect:/admin/users";
+    }
+
+    // Delete user
+    @GetMapping("/users/delete/{id}")
+    public String deleteUser(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
         try {
             userService.deleteUser(id);
             redirectAttributes.addFlashAttribute("message", "User deleted successfully");
@@ -140,45 +84,69 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
-    // 5. Add additional actions like blocking/unblocking users (if applicable)
-    @GetMapping("/block/{id}")
-    public String blockUser(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
-        try {
-            userService.blockUser(id);
-            redirectAttributes.addFlashAttribute("message", "User blocked successfully");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("error", "Failed to block user");
-        }
-        return "redirect:/admin/users";
+    // ======== CUSTOMERS SECTION ========
+
+    // Show only customers
+    @GetMapping("/customers")
+    public String listCustomers(Model model) {
+        List<User> customers = userService.getUsersByRole("CUSTOMER");  // Adjust role name as needed
+        model.addAttribute("customers", customers);
+        return "admin_customers";
     }
 
-    @GetMapping("/unblock/{id}")
-    public String unblockUser(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
+    // Edit customer
+    @GetMapping("/customers/edit/{id}")
+    public String editCustomer(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
         try {
-            userService.unblockUser(id);
-            redirectAttributes.addFlashAttribute("message", "User unblocked successfully");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("error", "Failed to unblock user");
+            User user = userService.getUserById(id);
+            model.addAttribute("user", user);
+            return "edit_customer";
+        } catch (UserNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", "Customer not found");
+            return "redirect:/admin/customers";
         }
-        return "redirect:/admin/users";
     }
+
     
-    @GetMapping("/deletecattle/{id}")
-    public String deleteCattle(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
+    // Update customer
+    @PostMapping("/customers/update")
+    public String updateCustomer(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
         try {
-            CattleService.deleteCattle(id);
-            redirectAttributes.addFlashAttribute("message", "Cattle deleted successfully");
+            userService.updateUserDetails(user);
+            redirectAttributes.addFlashAttribute("message", "Customer updated successfully");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("error", "Failed to delete Cattle");
+            redirectAttributes.addFlashAttribute("error", "Failed to update customer");
         }
-        return "redirect:/admin/view";
+        return "redirect:/admin/customers";
     }
-    @GetMapping("/vieww")
-    public String viewUserCattle(@RequestParam ("id") Integer id,RedirectAttributes redirectAttributes,Model model) {
-    	User userList=userService.getUserById(id);
-    	model.addAttribute("username",userList.getUsername());
-    	model.addAttribute("phone",userList.getPhoneNumber());
-    	model.addAttribute("cattleList", userList.getCattleList());
-        return "detail";
+
+    // Delete customer
+    @GetMapping("/customers/delete/{id}")
+    public String deleteCustomer(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+        try {
+            userService.deleteUser(id);
+            redirectAttributes.addFlashAttribute("message", "Customer deleted successfully");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to delete customer");
+        }
+        return "redirect:/admin/customers";
+    }
+
+    // Block/Unblock customer (toggle status)
+    @PostMapping("/customers/block/{id}")
+    public String blockUnblockCustomer(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+        try {
+            User user = userService.getUserById(id);
+            if ("Blocked".equalsIgnoreCase(user.getStatus())) {
+                user.setStatus("Active");
+            } else {
+                user.setStatus("Blocked");
+            }
+            userService.updateUserDetails(user);
+            redirectAttributes.addFlashAttribute("message", "Customer status updated successfully");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to update customer status");
+        }
+        return "redirect:/admin/customers";
     }
 }

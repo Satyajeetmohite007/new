@@ -40,9 +40,11 @@ public class User {
     
     private String status;
     
-
-	@Enumerated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)
+    @jakarta.persistence.Column(name = "role", nullable = false)
     private Role role;
+
+
 	
     public Role getRole() {
 		return role;

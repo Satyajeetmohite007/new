@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Details - MBA Plantwala Nursery</title>
+    <title>Plant Details -  The AgroChat - Smart Nursery Partner 🌿</title>
 
     <link rel="icon" href="img/fav.ico" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -53,7 +53,7 @@
 <!-- Header Section -->
 <div class="container-fluid header-banner p-4">
     <h1 class="text-center display-5 fw-bold">
-        MBA Plantwala Nursery - Plant Details
+         The AgroChat 🌿 - Plant Details
     </h1>
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
@@ -98,7 +98,7 @@
 
 <!-- Footer Section -->
 <footer class="text-center py-3 mt-5">
-    <p>&copy; 2025 MBA Plantwala Nursery. All rights reserved.</p>
+    <p>&copy; 2025 Nursery. All rights reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>

@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Receipt - MBA Plantwala Nursery</title>
+    <title>Receipt -The AgroChat - Smart Nursery Partner 🌿</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
@@ -14,7 +14,7 @@
 
     <!-- Header -->
     <div class="text-center mb-4">
-        <h2 class="text-success">🌿 MBA Plantwala Nursery</h2>
+        <h2 class="text-success">🌿 The AgroChat - Smart Nursery Partner 🌿</h2>
         <h4>Receipt No: ${receipt}</h4>
         <p>Date: ${date}</p>
     </div>
@@ -77,7 +77,7 @@
 
     <!-- Footer -->
     <div class="text-center mt-4">
-        <em>Thank you for shopping with MBA Plantwala Nursery 🌱</em>
+        <em>Thank you for shopping with  The AgroChat - Smart Nursery Partner 🌿</em>
     </div>
 
 </div>

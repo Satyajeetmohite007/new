@@ -23,10 +23,31 @@ public class RequirementController {
     @Autowired
     private PlantRequirementItemRepository itemRepo;
 
+    @GetMapping("/for")
+    public String showFor(Model model) {
+        model.addAttribute("requirement", new PlantRequirement());
+        return "customer_requirement_form";
+    }
+    
     @GetMapping("/form")
     public String showForm(Model model) {
         model.addAttribute("requirement", new PlantRequirement());
         return "requirement_form";
+    }
+    
+    @PostMapping("/save")
+    public String submitRequiremen(@ModelAttribute PlantRequirement requirement) {
+        requirement.setRequirementDate(LocalDate.now());
+
+        // Set bidirectional relation for all items
+        if (requirement.getPlantItems() != null) {
+            for (PlantRequirementItem item : requirement.getPlantItems()) {
+                item.setRequirement(requirement);
+            }
+        }
+
+        requirementRepo.save(requirement);
+        return "redirect:/requirement/lis";
     }
 
     @PostMapping("/submit")
@@ -50,6 +71,14 @@ public class RequirementController {
         return "requirement_list";
     }
 
+    @GetMapping("/lis")
+    public String viewAl(Model model) {
+        model.addAttribute("requirements", requirementRepo.findAll());
+
+        model.addAttribute("reques", "Requirement Submitted Successfully");
+        return "customer_requirement_list";
+    }
+    
     @GetMapping("/edit/{id}")
     public String editRequirement(@PathVariable Long id, Model model) {
         PlantRequirement req = requirementRepo.findById(id).orElseThrow();
@@ -86,6 +115,14 @@ public class RequirementController {
         return "redirect:/requirement/list";
     }
     
+    @PostMapping("/delet/{id}")
+    public String deleteRequiremen(@PathVariable Long id) {
+        PlantRequirement req = requirementRepo.findById(id).orElse(null);
+        if (req != null) {
+            requirementRepo.delete(req);
+        }
+        return "redirect:/requirement/lis";
+    }
     @PostMapping("/delete/{id}")
     public String deleteRequirement(@PathVariable Long id) {
         PlantRequirement req = requirementRepo.findById(id).orElse(null);

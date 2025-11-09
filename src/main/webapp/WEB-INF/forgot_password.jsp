@@ -171,7 +171,7 @@
 
     <!-- Footer -->
     <div class="footer">
-        <p>&copy; 2024 Your Company Name. All rights reserved.</p>
+        <p>&copy; 2025 Nursery. All Rights Reserved.</p>
     </div>
 
     <!-- Add Bootstrap JS (optional for more interactivity) -->
